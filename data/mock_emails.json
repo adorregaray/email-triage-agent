@@ -1,0 +1,58 @@
+[
+  {
+    "id": "mock-001",
+    "from": "ceo@fabrikam.example",
+    "subject": "Need the security report before tomorrow's board meeting",
+    "received": "2026-12-05T08:12:00Z",
+    "is_read": false,
+    "body_preview": "Hi — the board meets tomorrow at 9am and I still don't have the quarterly security posture report. Can you send it today? This is blocking the agenda."
+  },
+  {
+    "id": "mock-002",
+    "from": "noreply@newsletter.devweekly.example",
+    "subject": "Dev Weekly #412: The state of AI agents in production",
+    "received": "2026-12-05T07:30:00Z",
+    "is_read": false,
+    "body_preview": "This week: how teams are deploying LLM agents safely, a new RAG benchmark, and 10 tools you missed."
+  },
+  {
+    "id": "mock-003",
+    "from": "jira@fabrikam.example",
+    "subject": "[FAB-1024] Production API latency over threshold",
+    "received": "2026-12-05T06:55:00Z",
+    "is_read": false,
+    "body_preview": "Automated alert: p95 latency on /api/orders exceeded 2000ms for 15 minutes. Assigned to: you. Priority: High."
+  },
+  {
+    "id": "mock-004",
+    "from": "prize-winner@lottery-intl.example",
+    "subject": "CONGRATULATIONS! You have won USD 2,500,000",
+    "received": "2026-12-05T05:40:00Z",
+    "is_read": false,
+    "body_preview": "Dear winner, your email address was selected in our international draw. To claim your prize, reply with your full name, address and bank details."
+  },
+  {
+    "id": "mock-005",
+    "from": "maria.lopez@contoso.example",
+    "subject": "Re: Proposal for the AI adoption workshop",
+    "received": "2026-12-04T22:10:00Z",
+    "is_read": true,
+    "body_preview": "Thanks for the draft! Two questions: can we extend the hands-on section to 2 hours, and does the price include a follow-up session for our security team?"
+  },
+  {
+    "id": "mock-006",
+    "from": "no-reply@github.example",
+    "subject": "[GitHub] A third-party OAuth application has been added to your account",
+    "received": "2026-12-04T21:03:00Z",
+    "is_read": false,
+    "body_preview": "A third-party OAuth application (CI Pipeline Tool) with read/write access was recently authorized on your account. If this was not you, review your authorized applications."
+  },
+  {
+    "id": "mock-007",
+    "from": "hr@fabrikam.example",
+    "subject": "Reminder: annual compliance training due Dec 15",
+    "received": "2026-12-04T15:00:00Z",
+    "is_read": true,
+    "body_preview": "This is a reminder that your annual security and compliance training must be completed by December 15. Estimated time: 45 minutes."
+  }
+]

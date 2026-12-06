@@ -1,0 +1,14 @@
+# Secrets and local config — never commit credentials
+.env
+
+# Local auth token cache (contains access/refresh tokens)
+.cache/
+
+# Audit logs may contain real email metadata
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+dist/
