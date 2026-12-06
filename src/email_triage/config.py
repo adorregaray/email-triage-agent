@@ -25,6 +25,8 @@ class Config:
         load_dotenv()
         self.mail_provider = os.environ.get("MAIL_PROVIDER", "mock")
         self.azure_client_id = os.environ.get("AZURE_CLIENT_ID", "")
+        self.llm_provider = os.environ.get("LLM_PROVIDER", "mock")
+        self.llm_model = os.environ.get("LLM_MODEL", "claude-opus-5")
 
     def require_client_id(self) -> str:
         if not self.azure_client_id or self.azure_client_id.startswith("0000"):

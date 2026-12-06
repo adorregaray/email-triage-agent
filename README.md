@@ -4,8 +4,8 @@ AI agent that triages a Microsoft 365 / Outlook.com inbox with Claude —
 built on the Microsoft Graph API, with a pluggable provider design and an
 audit trail of every decision the agent makes.
 
-> **Status: in progress.** Milestone 1 (this code): inbox access with a
-> real/mock provider switch. Milestone 2: triage with Claude + audit log.
+> **Status: working end to end.** Inbox access (real or mock) + AI triage
+> (Claude or rule-based mock) + audit log of every decision.
 
 ## Demo
 
@@ -20,9 +20,8 @@ the exact moment the left side reaches that point:
   <img src=".github/pipeline.svg" alt="Slow synchronized animation: left, all 13 steps behind one triage decision (env config, MSAL token cache, device-code sign-in, Graph API call, prompt building, Claude API call and reasoning, validation, audit log); right, the terminal output appearing in sync" width="100%"/>
 </p>
 
-*(The `run` triage command shown here ships in Milestone 2; `list` works
-today.)* The same commands read a real Outlook.com / Microsoft 365 mailbox
-when `MAIL_PROVIDER=graph` is set — see
+The same commands read a real Outlook.com / Microsoft 365 mailbox when
+`MAIL_PROVIDER=graph` is set — see
 [Reading a real mailbox](#reading-a-real-mailbox).
 
 ## Why
@@ -75,7 +74,7 @@ sequenceDiagram
     Note over C: token cached locally (.cache/, gitignored)<br/>next runs are silent
 ```
 
-## How the agent will think (Milestone 2 — in progress)
+## How the agent thinks
 
 Every email goes through the same auditable pipeline; Claude sits behind
 an LLM-provider interface with a mock mode, mirroring the mail side:
@@ -140,7 +139,15 @@ Requires [uv](https://docs.astral.sh/uv/).
 git clone https://github.com/adorregaray/email-triage-agent.git
 cd email-triage-agent
 uv run email-triage list        # mock inbox, works out of the box
+uv run email-triage run         # triage it (mock LLM — no API key, $0)
 ```
+
+Every `run` decision is appended to `logs/audit.jsonl` with its reason,
+suggestion, timestamp and the model that made it.
+
+To triage with the real model, set in `.env`:
+`LLM_PROVIDER=claude` and `ANTHROPIC_API_KEY=sk-ant-...`
+(model configurable via `LLM_MODEL`, default `claude-opus-5`).
 
 ## Reading a real mailbox
 
@@ -175,6 +182,6 @@ uv run email-triage list        # mock inbox, works out of the box
 
 - [x] Mail provider interface with mock + Microsoft Graph implementations
 - [x] Device-code sign-in with local token cache
-- [ ] Triage with Claude behind an LLM-provider interface (mock mode included)
-- [ ] Audit log of every agent decision
-- [ ] Automated evals of triage quality
+- [x] Triage with Claude behind an LLM-provider interface (mock mode included)
+- [x] Audit log of every agent decision
+- [ ] Automated evals of triage quality (mock rules double as expected answers)
